@@ -1,0 +1,30 @@
+# Dependencies / tooling
+node_modules/
+.npm-cache/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs & temp
+*.log
+tmp/
+temp/
+.cache/
+
+# Build output (if you add a bundler later)
+dist/
+build/

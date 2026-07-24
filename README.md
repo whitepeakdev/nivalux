@@ -1,0 +1,42 @@
+# WhitePeak Inc
+
+Clean, static website built with HTML5, CSS3, and vanilla JavaScript.
+
+## Structure
+
+```
+├── index.html          Home
+├── about.html          About
+├── contact.html        Contact
+├── 404.html            Not found
+├── css/style.css       Global styles
+├── js/main.js          Shared interactivity
+├── images/             Photos, logos, icons
+├── pages/              Optional extra pages
+├── favicon.svg
+├── robots.txt
+└── sitemap.xml
+```
+
+## Local preview
+
+```bash
+npm start
+```
+
+Then open [http://localhost:3000](http://localhost:3000).
+
+Or open any `.html` file directly in a browser.
+
+## Before you launch
+
+1. Replace the placeholder domain `https://www.whitepeakinc.com` in `sitemap.xml` and page `<link rel="canonical">` / Open Graph tags.
+2. Add your logo and photos to `images/`.
+3. Connect the contact form to your email service or backend.
+4. Update copy on Home, About, and Contact.
+
+## Stack
+
+- HTML5 — structure & semantics
+- CSS3 — styling (no build step)
+- Vanilla JS — navigation & form handling

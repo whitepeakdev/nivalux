@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="WhitePeak Inc">
+  <rect width="32" height="32" rx="6" fill="#0f1c24"/>
+  <path d="M6 24 L16 8 L26 24 Z" fill="none" stroke="#c5d4de" stroke-width="1.75" stroke-linejoin="round"/>
+  <path d="M12 24 L16 16 L20 24 Z" fill="#2f6f5e"/>
+</svg>

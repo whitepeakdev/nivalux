@@ -1,0 +1,17 @@
+{
+  "name": "WhitePeak Inc",
+  "short_name": "WhitePeak",
+  "description": "Clarity, craft, and momentum for modern work.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f4f7f8",
+  "theme_color": "#0f1c24",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
