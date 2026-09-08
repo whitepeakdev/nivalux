@@ -1,4 +1,4 @@
-# WhitePeak Inc
+# Nivalux Inc
 
 Clean, static website built with HTML5, CSS3, and vanilla JavaScript.
 
@@ -30,7 +30,7 @@ Or open any `.html` file directly in a browser.
 
 ## Before you launch
 
-1. Replace the placeholder domain `https://www.whitepeakinc.com` in `sitemap.xml` and page `<link rel="canonical">` / Open Graph tags.
+1. Replace the placeholder domain `https://www.nivalux.ca` in `sitemap.xml` and page `<link rel="canonical">` / Open Graph tags if needed.
 2. Add your logo and photos to `images/`.
 3. Connect the contact form to your email service or backend.
 4. Update copy on Home, About, and Contact.
