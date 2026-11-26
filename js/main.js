@@ -12,75 +12,51 @@
     const header = document.querySelector(".site-header");
     const toggle = document.querySelector(".nav-toggle");
     const menu = document.getElementById("nav-menu");
+    const desktop = window.matchMedia("(min-width: 721px)");
 
     if (!header || !toggle || !menu) return;
 
-    const setMenuOpen = (open) => {
+    const syncInert = () => {
+      const open = header.classList.contains("nav-open");
+      if (desktop.matches || open) {
+        menu.removeAttribute("inert");
+      } else {
+        menu.setAttribute("inert", "");
+      }
+    };
+
+    const setMenuOpen = (open, focusToggle) => {
+      const wasOpen = header.classList.contains("nav-open");
       header.classList.toggle("nav-open", open);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.style.overflow = open ? "hidden" : "";
+      syncInert();
+      if (!open && wasOpen && focusToggle) {
+        toggle.focus();
+      }
     };
 
     toggle.addEventListener("click", () => {
-      setMenuOpen(!header.classList.contains("nav-open"));
+      const willOpen = !header.classList.contains("nav-open");
+      setMenuOpen(willOpen, !willOpen);
     });
 
     menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuOpen(false));
+      link.addEventListener("click", () => setMenuOpen(false, false));
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") setMenuOpen(false, true);
     });
 
-    window.addEventListener("resize", () => {
-      if (window.matchMedia("(min-width: 721px)").matches) {
-        setMenuOpen(false);
-      }
+    desktop.addEventListener("change", () => {
+      if (desktop.matches) setMenuOpen(false, false);
     });
-  };
 
-  const initContactForm = () => {
-    const form = document.getElementById("contact-form");
-    const status = document.getElementById("form-status");
-
-    if (!form || !status) return;
-
-    const setStatus = (message, state = "") => {
-      status.textContent = message;
-      if (state) {
-        status.dataset.state = state;
-      } else {
-        delete status.dataset.state;
-      }
-    };
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      const honeypot = form.elements.namedItem("company");
-      if (honeypot && "value" in honeypot && String(honeypot.value).trim()) {
-        setStatus("Thanks — your message has been received.");
-        form.reset();
-        return;
-      }
-
-      if (!form.checkValidity()) {
-        setStatus("Please fill in all required fields correctly.", "error");
-        form.reportValidity();
-        return;
-      }
-
-      // Replace this with your form endpoint (Formspree, Netlify Forms, API, etc.)
-      setStatus(
-        "Thanks — your message is ready. Connect this form to your email service to go live."
-      );
-      form.reset();
-    });
+    syncInert();
   };
 
   setCurrentYear();
   initMobileNav();
-  initContactForm();
 })();

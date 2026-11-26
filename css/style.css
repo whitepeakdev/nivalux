@@ -159,16 +159,6 @@ a:hover {
   border: 0;
 }
 
-/* Honeypot field — hidden from users, visible to basic bots */
-.hp {
-  position: absolute;
-  left: -10000px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
 /* --------------------------------------------------------------------------
    Header / navigation
    -------------------------------------------------------------------------- */
@@ -208,14 +198,14 @@ a:hover {
 .logo-img {
   display: block;
   width: auto;
-  height: 4.125rem;
+  height: 2.5rem;
   max-width: 18rem;
   object-fit: contain;
 }
 
-/* Fallback: hide black box if logo file still has a dark background */
-.site-header .logo-img {
-  mix-blend-mode: screen;
+.footer-logo-img {
+  height: 2rem;
+  filter: brightness(0) invert(1);
 }
 
 .logo-mark {
@@ -375,7 +365,7 @@ a:hover {
 
 .hero-lede {
   margin: 0 0 var(--space-6);
-  max-width: 34ch;
+  max-width: 42ch;
   color: rgba(244, 247, 248, 0.82);
   font-size: var(--text-lg);
   animation: rise 0.85s var(--ease) 0.16s both;
@@ -1026,8 +1016,8 @@ a:hover {
     box-shadow 0.25s var(--ease);
 }
 
-.brand-tile:hover,
-.brand-tile:focus-visible {
+a.brand-tile:hover,
+a.brand-tile:focus-visible {
   color: inherit;
   border-color: var(--color-accent);
   transform: translateY(-3px);
@@ -1156,83 +1146,6 @@ a:hover {
   font-size: var(--text-sm);
 }
 
-/* --------------------------------------------------------------------------
-   Contact form
-   -------------------------------------------------------------------------- */
-
-.contact-form {
-  margin-top: var(--space-6);
-  display: grid;
-  gap: var(--space-4);
-}
-
-.form-field {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.form-field span {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--color-ink-soft);
-}
-
-.form-field .req {
-  color: var(--color-danger);
-  font-weight: 700;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  min-height: 2.75rem;
-  padding: 0.7rem 0.85rem;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-bg-elevated);
-  color: var(--color-ink);
-  font: inherit;
-  box-shadow: var(--shadow-sm);
-}
-
-.contact-form textarea {
-  min-height: 8rem;
-  resize: vertical;
-}
-
-.contact-form input:hover,
-.contact-form textarea:hover {
-  border-color: color-mix(in srgb, var(--color-border) 40%, var(--color-muted));
-}
-
-.contact-form input:focus-visible,
-.contact-form textarea:focus-visible {
-  outline: 2px solid var(--color-focus);
-  outline-offset: 2px;
-  border-color: var(--color-accent);
-}
-
-.contact-form input:user-invalid,
-.contact-form textarea:user-invalid {
-  border-color: var(--color-danger);
-}
-
-.contact-form .btn {
-  justify-self: start;
-  margin-top: var(--space-1);
-}
-
-.form-status {
-  margin: 0;
-  min-height: 1.4em;
-  font-size: var(--text-sm);
-  color: var(--color-accent);
-}
-
-.form-status[data-state="error"] {
-  color: var(--color-danger);
-}
-
 .contact-details {
   margin: 0;
   display: grid;
@@ -1247,6 +1160,43 @@ a:hover {
 
 .contact-details a:hover {
   text-decoration: underline;
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.contact-list a {
+  color: var(--color-ink);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.contact-list a:hover,
+.contact-list a:focus-visible {
+  color: var(--color-accent);
+}
+
+.document-list {
+  list-style: none;
+  margin: var(--space-5) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.document-list li {
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-muted);
+}
+
+.express-band .section-header {
+  margin-bottom: var(--space-4);
 }
 
 /* --------------------------------------------------------------------------
@@ -1264,7 +1214,7 @@ a:hover {
   max-width: var(--site-max);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(12rem, 1.4fr) repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(12rem, 1.4fr) repeat(4, minmax(0, 1fr));
   gap: clamp(1.75rem, 4vw, 3rem);
 }
 
@@ -1316,6 +1266,14 @@ a:hover {
   padding: 0;
   display: grid;
   gap: var(--space-3);
+}
+
+.footer-col p,
+.footer-col .footer-static {
+  margin: 0 0 var(--space-3);
+  color: rgba(244, 247, 248, 0.72);
+  font-size: var(--text-sm);
+  font-weight: 500;
 }
 
 .footer-col a {
@@ -1464,8 +1422,7 @@ a:hover {
 @media print {
   .site-header,
   .nav-toggle,
-  .hero-actions,
-  .contact-form .btn {
+  .hero-actions {
     display: none !important;
   }
 
