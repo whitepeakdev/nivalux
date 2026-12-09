@@ -289,9 +289,9 @@ a:hover {
 
 .hero {
   position: relative;
-  min-height: calc(100vh - var(--header-h));
+  min-height: calc(75vh - var(--header-h));
   display: grid;
-  align-items: end;
+  align-items: center;
   overflow: hidden;
   color: #f4f7f8;
 }
@@ -320,7 +320,7 @@ a:hover {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 40%;
+  object-position: center 25%;
   animation: hero-shift 22s ease-in-out infinite alternate;
 }
 
@@ -339,7 +339,7 @@ a:hover {
   max-width: var(--site-max);
   width: 100%;
   margin: 0 auto;
-  padding: clamp(3rem, 10vw, 6rem) var(--page-pad) clamp(3.5rem, 9vw, 5.5rem);
+  padding: clamp(2rem, 6vw, 4rem) var(--page-pad) clamp(2.5rem, 6vw, 4rem);
 }
 
 .brand-mark {
@@ -606,63 +606,100 @@ a:hover {
 
 .contact-cta {
   background: #fff;
-  padding: clamp(3.5rem, 8vw, 6rem) var(--page-pad);
+  padding: 0;
   border-top: 1px solid var(--color-border);
 }
 
 .contact-cta-inner {
-  max-width: var(--site-max);
+  width: 100%;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: center;
 }
 
 .contact-cta-media {
+  position: relative;
   margin: 0;
   overflow: hidden;
   background: var(--color-bg-muted);
 }
 
 .contact-cta-media img {
+  display: block;
   width: 100%;
-  height: 100%;
-  min-height: 22rem;
-  object-fit: cover;
-  object-position: center;
-  aspect-ratio: 4 / 3;
-}
-
-.contact-cta-panel {
-  display: grid;
-  place-items: center;
-  padding: var(--space-4) 0;
-  background: #fff;
+  height: auto;
 }
 
 .contact-cta-copy {
+  position: absolute;
+  left: 60%;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
   text-align: center;
 }
 
 .contact-cta-copy h2 {
-  margin: 0 0 var(--space-5);
+  margin: 0;
   font-family: var(--font-body);
-  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-size: clamp(1.125rem, 3.2vw, 2.75rem);
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--color-ink);
 }
 
-@media (max-width: 800px) {
-  .contact-cta-inner {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
-  }
+.contact-cta-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2.5vw, 2rem);
+}
 
-  .contact-cta-media img {
-    min-height: 16rem;
-  }
+.contact-cta-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.35rem, 0.8vw, 0.65rem);
+  color: #1b2d4f;
+  text-decoration: none;
+  transition: transform 160ms ease;
+}
+
+.contact-cta-icon:hover,
+.contact-cta-icon:focus-visible {
+  transform: translateY(-3px);
+}
+
+.contact-cta-circle {
+  width: clamp(2.5rem, 5.5vw, 4.75rem);
+  height: clamp(2.5rem, 5.5vw, 4.75rem);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid #c8a96e;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.contact-cta-icon:hover .contact-cta-circle,
+.contact-cta-icon:focus-visible .contact-cta-circle {
+  border-color: #1b2d4f;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.12);
+}
+
+.contact-cta-circle svg {
+  width: 44%;
+  height: 44%;
+}
+
+.contact-cta-dot {
+  width: clamp(0.35rem, 0.7vw, 0.55rem);
+  height: clamp(0.35rem, 0.7vw, 0.55rem);
+  border-radius: 50%;
+  background: #c8a96e;
 }
 
 /* --------------------------------------------------------------------------
