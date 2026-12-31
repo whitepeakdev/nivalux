@@ -6,17 +6,17 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.nivalux.ca/about.html</loc>
+    <loc>https://www.nivalux.ca/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.nivalux.ca/investors.html</loc>
+    <loc>https://www.nivalux.ca/investors</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.nivalux.ca/contact.html</loc>
+    <loc>https://www.nivalux.ca/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

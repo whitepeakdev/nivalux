@@ -1,6 +1,18 @@
 (() => {
   "use strict";
 
+  // GitHub Pages can't redirect, so tidy old .html addresses in the browser.
+  const cleanUrl = () => {
+    const { protocol, pathname, search, hash } = window.location;
+    if (!/^https?:$/.test(protocol)) return;
+
+    const match = pathname.match(/^\/(index|about|investors|contact)\.html$/);
+    if (!match) return;
+
+    const path = match[1] === "index" ? "/" : `/${match[1]}`;
+    window.history.replaceState(window.history.state, "", path + search + hash);
+  };
+
   const setCurrentYear = () => {
     const year = String(new Date().getFullYear());
     document.querySelectorAll("[data-year]").forEach((el) => {
@@ -57,6 +69,7 @@
     syncInert();
   };
 
+  cleanUrl();
   setCurrentYear();
   initMobileNav();
 })();

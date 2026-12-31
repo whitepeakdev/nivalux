@@ -26,7 +26,7 @@ npm start
 
 Then open [http://localhost:3000](http://localhost:3000).
 
-Or open any `.html` file directly in a browser.
+Pages use clean URLs such as `/about` and `/contact`. Use the local server to preview, because links won't work when an `.html` file is opened directly in a browser.
 
 ## Before you launch
 
